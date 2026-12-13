@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pollería San Miguel · Pollo a la brasa en Marcavalle, La Oroya</title>
+  <meta name="description" content="Pollería San Miguel: el auténtico sabor del pollo a la brasa en Marcavalle, La Oroya. Más de 15 años dorando pollos a la leña." />
+  <meta name="theme-color" content="#1a1210" />
+  <link rel="icon" href="img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ CARGA: pollo girando en la brasa ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="spit">
+      <div class="spit__rod"></div>
+      <div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div>
+    </div>
+    <div class="flames flames--small"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="loader__text">Dorando tu pollo…</p>
+  </div>
+
+  <!-- Dibujo del pollo (se reutiliza) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="piel" cx="40%" cy="35%" r="75%">
+        <stop offset="0" stop-color="#ffcf6b" /><stop offset=".45" stop-color="#e0862c" /><stop offset="1" stop-color="#8a3a12" />
+      </radialGradient>
+      <radialGradient id="piel2" cx="40%" cy="35%" r="80%">
+        <stop offset="0" stop-color="#f7b552" /><stop offset="1" stop-color="#7a3010" />
+      </radialGradient>
+      <g id="pollo">
+        <ellipse cx="96" cy="62" rx="66" ry="40" fill="url(#piel)" />
+        <path d="M150 52c18-10 34-6 38 4s-6 20-22 18c-8-1-14-6-18-10z" fill="url(#piel2)" />
+        <path d="M148 74c16 2 30 12 28 22s-16 12-28 4c-6-4-8-12-6-18z" fill="url(#piel2)" />
+        <circle cx="189" cy="55" r="5" fill="#fff3dc" /><circle cx="176" cy="99" r="5" fill="#fff3dc" />
+        <path d="M44 48c-14-4-26 2-28 12s8 16 20 14z" fill="url(#piel2)" />
+        <path d="M60 40c20-14 56-18 80-6" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55" />
+        <path d="M70 84c10 4 30 6 44 2M84 70c8 2 18 2 26 0" stroke="#6b2a0c" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".45" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ============ CABECERA (única navegación) ============ -->
+  <header class="topbar">
+    <a href="#inicio" class="brand" aria-label="Pollería San Miguel, ir al inicio">
+      <img src="img/logo.png" alt="" class="brand__logo" width="52" height="52" />
+      <span class="brand__text">San Miguel<small>Pollería · desde hace +15 años</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#carta" data-view="carta">Carta</a>
+      <a href="#nosotros" data-view="nosotros">Nosotros</a>
+      <a href="#opiniones" data-view="opiniones">Opiniones</a>
+      <a href="#locales" data-view="locales">Locales</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="views">
+
+    <!-- =====================================================
+         INICIO
+    ====================================================== -->
+    <section class="view" id="inicio" data-dark>
+      <div class="hero">
+        <div class="hero__bg" style="background-image:url('https://images.unsplash.com/photo-1759568558640-3c9239a6153e?w=1800&q=80&auto=format&fit=crop')"></div>
+        <div class="hero__embers" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="hero__text">
+            <p class="status" id="status"><span class="dot"></span><span id="statusText">Abierto ahora</span></p>
+            <h1>El auténtico sabor<br />del <em>pollo a la brasa</em></h1>
+            <p class="hero__lead">Dorado lento a la leña, papas crocantes y nuestras cremas de la casa. Más de 15 años alimentando a Marcavalle y La Oroya.</p>
+            <ul class="hero__facts">
+              <li><strong>+15</strong> años de sabor</li>
+              <li><strong>100%</strong> a la leña</li>
+              <li><strong>4.7 ★</strong> opiniones</li>
+            </ul>
+          </div>
+          <aside class="promo-card" aria-label="Promoción de la semana">
+            <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="promo-card__tag">Promo de la semana</p>
+            <img src="https://images.unsplash.com/photo-1615557960916-5f4791effe9d?w=700&q=75&auto=format&fit=crop" alt="Pollo entero a la brasa con papas" />
+            <p class="promo-card__title">Combo Familiar</p>
+            <p class="promo-card__desc">1 pollo entero + papas familiares + ensalada + gaseosa 1.5 L</p>
+            <p class="promo-card__price"><small>S/</small>65<span>.00</span></p>
+          </aside>
+        </div>
+        <div class="flames flames--row" aria-hidden="true"></div>
+      </div>
+
+      <!-- Cinta -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" id="ticker"></div>
+      </div>
+
+      <!-- Más pedidos -->
+      <div class="block block--dark">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="kicker">Lo que todos piden</p>
+            <h2>Los más pedidos</h2>
+          </header>
+          <div class="top-grid" id="topGrid"></div>
+        </div>
+      </div>
+
+      <div class="grill" aria-hidden="true"></div>
+
+      <!-- Promos por día -->
+      <div class="block block--paper">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="kicker">Cada día una razón</p>
+            <h2>Promos de la semana</h2>
+            <p class="section-sub">Hoy está resaltado. Promociones válidas en ambos locales.</p>
+          </header>
+          <div class="week" id="week"></div>
+        </div>
+      </div>
+
+      <!-- Cifras -->
+      <div class="stats">
+        <div class="wrap stats__grid">
+          <div class="stat reveal"><strong data-count="15" data-prefix="+">0</strong><span>años dorando pollos</span></div>
+          <div class="stat reveal"><strong data-count="60" data-prefix="+">0</strong><span>platos en la carta</span></div>
+          <div class="stat reveal"><strong data-count="2">0</strong><span>locales en La Oroya</span></div>
+          <div class="stat reveal"><strong data-count="7">0</strong><span>cremas de la casa</span></div>
+        </div>
+      </div>
+
+      <!-- Redes -->
+      <div class="block block--paper">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="kicker">Estamos en redes</p>
+            <h2>Síguenos</h2>
+            <p class="section-sub">Promos, sorteos y novedades primero en nuestras redes.</p>
+          </header>
+          <div class="social">
+            <article class="social__card social__card--fb reveal">
+              <a class="social__head" href="https://www.facebook.com/pollossanmiguel/" target="_blank" rel="noopener">
+                <span class="social__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z"/></svg></span>
+                <span><strong>Facebook</strong><small>Polleria San Miguel La Oroya</small></span>
+              </a>
+              <div class="fb-frame">
+                <iframe title="Facebook de Pollería San Miguel" loading="lazy"
+                  src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fpollossanmiguel%2F&tabs=timeline&width=500&height=520&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                  scrolling="no" allowfullscreen allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+              </div>
+            </article>
+            <article class="social__card social__card--ig reveal">
+              <a class="social__head" href="https://www.instagram.com/polleriasanmiguel3/" target="_blank" rel="noopener">
+                <span class="social__icon"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.300 3.300 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.300 3.300 0 0 1 1.9-1.900c1.300-.5 4.400-.4 5.900-.4s4.600-.1 5.900.4a3.300 3.300 0 0 1 1.900 1.900c.5 1.300.4 4.400.4 5.900s.1 4.600-.4 5.900z"/></svg></span>
+                <span><strong>Instagram</strong><small>@polleriasanmiguel3</small></span>
+              </a>
+              <div class="ig-grid" id="igGrid"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CARTA (larga, por categorías)
+    ====================================================== -->
+    <section class="view carta" id="carta">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Nuestra carta</p>
+          <h2>Elige tu antojo</h2>
+          <p class="section-sub">Todos nuestros pollos vienen con papas fritas, ensalada fresca y cremas de la casa.</p>
+        </header>
+      </div>
+
+      <div class="catbar" id="catbar">
+        <div class="wrap catbar__inner">
+          <div class="chips" id="chips"></div>
+          <button class="qr-btn" id="qrBtn" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-5 0h3v3h-3v-3zm3 3h2v2h-2v-2zm2 2h3v3h-3v-3zm-5 1h3v2h-3v-2z"/></svg>
+            Carta QR
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap" id="cartaBody"></div>
+
+      <div class="wrap">
+        <div class="cremas reveal">
+          <p class="cremas__title">Cremas de la casa <span>gratis con tu pedido</span></p>
+          <ul>
+            <li>Ají de la casa</li><li>Huacatay</li><li>Mayonesa</li><li>Ketchup</li><li>Mostaza</li><li>Golf</li><li>Ocopa</li>
+          </ul>
+        </div>
+        <p class="note">* Precios referenciales de demostración. Incluyen IGV.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         NOSOTROS
+    ====================================================== -->
+    <section class="view nosotros" id="nosotros" data-dark>
+      <div class="wrap nosotros__grid">
+        <figure class="nosotros__img reveal">
+          <img src="https://images.unsplash.com/photo-1630564510761-a560db92a09b?w=1000&q=80&auto=format&fit=crop" alt="Pollo dorándose en la brasa" />
+          <figcaption class="sello">Desde hace<br /><strong>+15</strong><br />años</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="kicker">Nuestra historia</p>
+          <h2>Una receta de familia que se dora sin apuro</h2>
+          <p>En Marcavalle, sobre la Av. Andrés Avelino Cáceres, empezamos con un horno, leña y una receta de familia. Más de quince años después seguimos igual: el pollo se macera desde la mañana y se dora despacio hasta quedar jugoso por dentro y crocante por fuera.</p>
+          <ul class="pilares">
+            <li><span class="ico">🔥</span><div><strong>A la leña</strong><p>El sabor ahumado que solo da la brasa de verdad.</p></div></li>
+            <li><span class="ico">🍗</span><div><strong>Macerado propio</strong><p>Nuestra mezcla de especias, preparada cada día.</p></div></li>
+            <li><span class="ico">🥔</span><div><strong>Papas recién fritas</strong><p>Cortadas en el local, nunca recalentadas.</p></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Proceso con horno animado -->
+      <div class="wrap proceso">
+        <header class="section-head reveal">
+          <p class="kicker">Del macerado a tu mesa</p>
+          <h2>Así preparamos tu pollo</h2>
+        </header>
+        <div class="proceso__grid">
+          <div class="horno reveal" aria-hidden="true">
+            <div class="horno__window">
+              <div class="horno__glow"></div>
+              <div class="spit spit--big"><div class="spit__rod"></div><div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div></div>
+              <div class="spit spit--big spit--2"><div class="spit__rod"></div><div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div></div>
+              <div class="flames flames--oven"></div>
+            </div>
+            <div class="horno__temp"><span>Temperatura</span><div class="thermo"><i></i></div><b>220 °C</b></div>
+          </div>
+          <ol class="pasos" id="pasos"></ol>
+        </div>
+      </div>
+
+      <!-- Línea de tiempo -->
+      <div class="wrap timeline-wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Paso a paso</p>
+          <h2>Nuestro camino</h2>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+
+      <!-- Galería -->
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Así se vive San Miguel</p>
+          <h2>Galería</h2>
+        </header>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         OPINIONES
+    ====================================================== -->
+    <section class="view opiniones" id="opiniones">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Lo que dicen</p>
+          <h2>Opiniones de nuestros clientes</h2>
+        </header>
+        <div class="rating reveal">
+          <div class="rating__score">
+            <strong>4.7</strong>
+            <span class="stars" aria-label="4.7 de 5 estrellas">★★★★★</span>
+            <small>Promedio de 357 opiniones</small>
+          </div>
+          <ul class="rating__bars" id="ratingBars"></ul>
+        </div>
+
+        <h3 class="sub-title reveal">Lo que más destacan</h3>
+        <div class="highlights" id="highlights"></div>
+
+        <h3 class="sub-title reveal">Opiniones recientes</h3>
+        <div class="reviews" id="reviews"></div>
+
+        <div class="leave reveal">
+          <img src="img/logo.png" alt="" width="70" height="70" />
+          <div>
+            <p class="leave__title">¿Ya nos visitaste?</p>
+            <p>Tu opinión nos ayuda a seguir mejorando cada día.</p>
+          </div>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Polleria+San+Miguel+Marcavalle+La+Oroya">Déjanos tu opinión</a>
+        </div>
+        <p class="note">* Opiniones de ejemplo para la demostración. En la versión final se muestran las reseñas reales de Google y Facebook.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LOCALES
+    ====================================================== -->
+    <section class="view locales" id="locales">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Visítanos</p>
+          <h2>Nuestros locales</h2>
+        </header>
+        <div class="locales__grid">
+          <article class="local reveal">
+            <div class="local__map">
+              <iframe title="Mapa Pollería San Miguel Marcavalle" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Av.+Andr%C3%A9s+Avelino+C%C3%A1ceres+252,+Marcavalle,+La+Oroya&output=embed"></iframe>
+            </div>
+            <div class="local__body">
+              <span class="pill">Local principal</span>
+              <h3>Marcavalle</h3>
+              <p>Av. Andrés Avelino Cáceres Nº 252, Marcavalle, La Oroya</p>
+              <ul class="horario-tabla" data-horario></ul>
+              <a class="btn btn--small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Andr%C3%A9s+Avelino+C%C3%A1ceres+252,+Marcavalle,+La+Oroya">Cómo llegar</a>
+            </div>
+          </article>
+          <article class="local reveal">
+            <div class="local__map">
+              <iframe title="Mapa Pollería San Miguel Curipata" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Curipata,+La+Oroya,+Jun%C3%ADn&output=embed"></iframe>
+            </div>
+            <div class="local__body">
+              <span class="pill pill--alt">Sucursal</span>
+              <h3>Curipata</h3>
+              <p>Carretera Central Mz. 36 Lt. 5, Curipata, La Oroya</p>
+              <ul class="horario-tabla" data-horario></ul>
+              <a class="btn btn--small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Curipata,+La+Oroya">Cómo llegar</a>
+            </div>
+          </article>
+        </div>
+
+        <header class="section-head section-head--mt reveal">
+          <p class="kicker">Te esperamos</p>
+          <h2>Nuestros servicios</h2>
+        </header>
+        <div class="servicios" id="servicios"></div>
+
+        <div class="eventos reveal">
+          <div class="eventos__img" style="background-image:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1000&q=75&auto=format&fit=crop')"></div>
+          <div class="eventos__body">
+            <p class="kicker">Pedidos grandes</p>
+            <h3>Cumpleaños, polladas y reuniones</h3>
+            <p>Preparamos pedidos de 5 a 50 pollos con anticipación, con papas, ensalada y cremas. Ideal para cumpleaños, actividades del colegio, reuniones de trabajo y polladas.</p>
+            <ul class="check">
+              <li>Separa tu pedido con 24 horas de anticipación</li>
+              <li>Precio especial desde 10 pollos</li>
+              <li>Consultas por WhatsApp (botón verde)</li>
+            </ul>
+          </div>
+        </div>
+
+        <header class="section-head section-head--mt reveal">
+          <p class="kicker">Resolvemos tus dudas</p>
+          <h2>Preguntas frecuentes</h2>
+        </header>
+        <div class="faq" id="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <div class="footer__brand"><img src="img/logo.png" alt="" width="40" height="40" /><p>© <span id="year"></span> Pollería San Miguel · Marcavalle, La Oroya</p></div>
+      <a href="#" class="libro">📕 Libro de Reclamaciones</a>
+    </div>
+  </footer>
+
+  <!-- WhatsApp: único botón de contacto -->
+  <a class="wa-float" href="https://wa.me/51999999999" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Ventana de la Carta QR -->
+  <dialog class="qr-modal" id="qrModal">
+    <div class="qr-sheet">
+      <img src="img/logo.png" alt="Logo Pollería San Miguel" class="qr-logo" width="80" height="80" />
+      <p class="qr-sheet__title">Pollería San Miguel</p>
+      <p class="qr-sheet__sub">Escanea y mira nuestra carta</p>
+      <div class="qr-code" id="qrCode"></div>
+      <p class="qr-sheet__url" id="qrUrl"></p>
+    </div>
+    <div class="qr-actions">
+      <button type="button" class="btn btn--small" id="qrPrint">Imprimir para las mesas</button>
+      <button type="button" class="qr-close" id="qrClose" aria-label="Cerrar">✕</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
