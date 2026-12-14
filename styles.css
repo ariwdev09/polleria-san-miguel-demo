@@ -34,29 +34,15 @@ a { color: inherit; }
 /* ---------- Pantalla de carga ---------- */
 .loader { position: fixed; inset: 0; z-index: 200; background: var(--carbon); display: grid; place-content: center; justify-items: center; gap: .4rem; transition: opacity .5s, visibility .5s; }
 .loader.is-done { opacity: 0; visibility: hidden; }
+.loader__scene { position: relative; width: min(460px, 82vw); aspect-ratio: 4/3; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 0 80px rgba(255,110,20,.35); }
+.loader__scene img { width: 100%; height: 100%; object-fit: cover; animation: tostar 3s ease-in-out infinite alternate; }
+.loader__scene .fire-video { position: absolute; left: 0; right: 0; bottom: -6%; width: 100%; height: 46%;
+  -webkit-mask-image: linear-gradient(0deg, #000 40%, transparent); mask-image: linear-gradient(0deg, #000 40%, transparent); opacity: .8; }
+.loader__scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 110%, rgba(255,120,20,.35), transparent 60%); animation: heat 1.6s ease-in-out infinite alternate; }
 .loader__text { font-family: var(--hand); color: var(--mostaza); font-size: 1.6rem; margin-top: .4rem; animation: blink 1.2s ease-in-out infinite; }
 
-/* ---------- Pollo en el asador (gira) ---------- */
-.spit { position: relative; width: 220px; height: 120px; perspective: 500px; }
-.spit__rod { position: absolute; left: -20px; right: -20px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(#ddd, #777); }
-.spit__chicken { position: absolute; inset: 0 10px; animation: girar 1.6s linear infinite; transform-style: preserve-3d; }
-.spit__chicken svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
-
-/* ---------- Llamas ---------- */
-.flames { position: relative; }
-.flames span { position: absolute; bottom: 0; width: 34px; margin-left: -17px; border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
-  background: radial-gradient(ellipse at 50% 85%, #fff6b0 0%, #ffc72c 25%, #ff7a1a 55%, rgba(215,20,31,.85) 80%, transparent 100%);
-  transform-origin: 50% 100%; animation: flicker .9s ease-in-out infinite alternate; mix-blend-mode: screen; filter: blur(1px); }
-.flames--small { width: 200px; height: 60px; margin-top: -14px; }
-.flames--small span { height: 55px; }
-.flames--small span:nth-child(1) { left: 15%; animation-duration: .7s; }
-.flames--small span:nth-child(2) { left: 32%; height: 70px; animation-duration: .9s; }
-.flames--small span:nth-child(3) { left: 50%; height: 60px; animation-duration: .6s; }
-.flames--small span:nth-child(4) { left: 68%; height: 72px; animation-duration: .8s; }
-.flames--small span:nth-child(5) { left: 85%; animation-duration: .75s; }
-.flames--row { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: 2; pointer-events: none;
-  background: linear-gradient(0deg, rgba(255,90,20,.45), rgba(215,20,31,.12) 45%, transparent); }
-.flames--row span { opacity: .5; filter: blur(4px); }
+/* ---------- Fuego real (video) ---------- */
+.fire-video, .hero__fire { pointer-events: none; mix-blend-mode: screen; object-fit: cover; }
 
 /* ---------- Vapor ---------- */
 .steam { position: absolute; left: 50%; top: -10px; width: 120px; height: 120px; transform: translate(-50%, -100%); pointer-events: none; z-index: 3; }
@@ -109,6 +95,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw
 .hero::before { content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(90deg, rgba(26,18,16,.9) 0%, rgba(26,18,16,.6) 50%, rgba(26,18,16,.2) 100%); }
 .hero__embers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hero__fire { position: absolute; left: 0; bottom: -2px; width: 100%; height: 42%; z-index: 2;
+  -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent); mask-image: linear-gradient(0deg, #000 35%, transparent); opacity: .85; }
 .hero__embers i { position: absolute; bottom: 40px; width: 4px; height: 4px; border-radius: 50%; background: var(--mostaza); box-shadow: 0 0 8px 2px #ff7a1a; opacity: 0; animation: ember linear infinite; }
 .hero__content { position: relative; z-index: 3; width: min(1140px, 92%); margin-inline: auto; display: grid; grid-template-columns: 1.4fr .8fr; gap: 3rem; align-items: center; }
 .hero__content > * { animation: rise .8s ease both; }
@@ -155,11 +143,10 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw
 .top__price { font-family: var(--hand); font-size: 1.7rem; color: var(--mostaza); line-height: 1; white-space: nowrap; }
 .top__price small { font-size: 1rem; }
 
-/* Parrilla separadora */
-.grill { height: 46px; background:
-  repeating-linear-gradient(90deg, #2b2220 0 14px, #120c0b 14px 22px),
-  var(--carbon); position: relative; overflow: hidden; }
-.grill::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, rgba(255,110,20,.8), transparent 60%); animation: heat 2.5s ease-in-out infinite alternate; mix-blend-mode: screen; }
+/* Parrilla separadora: fuego real entre la rejilla */
+.grill { height: 110px; position: relative; overflow: hidden; background: #000; }
+.grill video { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(.95); }
+.grill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--carbon), transparent 30%, transparent 70%, var(--papel)); }
 
 /* Promos de la semana */
 .week { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .9rem; }
@@ -268,11 +255,11 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw
 .proceso { margin-top: 6rem; }
 .proceso__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .horno { background: linear-gradient(#3a2b27, #1f1513); border-radius: 26px; padding: 1.4rem; border: 2px solid #4a3833; box-shadow: inset 0 0 0 6px #2a1d1a, 0 30px 60px rgba(0,0,0,.4); }
-.horno__window { position: relative; height: 330px; border-radius: 16px; overflow: hidden; background: #0d0807; border: 4px solid #6b5650; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding-bottom: 60px; }
-.horno__glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(255,120,20,.75), rgba(215,20,31,.2) 50%, transparent 75%); animation: heat 1.8s ease-in-out infinite alternate; }
-.spit--big { width: 240px; height: 110px; }
-.spit--2 .spit__chicken { animation-delay: -.8s; }
-.flames--oven { position: absolute; left: 6%; right: 6%; bottom: 0; height: 70px; }
+.horno__boca { position: relative; height: 330px; border-radius: 50% 50% 14px 14px / 46% 46% 14px 14px; overflow: hidden; background: #000;
+  border: 14px solid #3b2a24; box-shadow: inset 0 0 40px 10px rgba(0,0,0,.85), 0 0 0 4px #24171410, 0 0 60px rgba(255,110,20,.25); }
+.horno__boca video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); }
+.horno__glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(255,120,20,.35), transparent 65%); animation: heat 1.8s ease-in-out infinite alternate; mix-blend-mode: screen; }
+.horno { background: repeating-linear-gradient(0deg, #4a342d 0 26px, #2a1c18 26px 29px), #3b2a24; }
 .horno__temp { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; color: var(--crema); font-size: .85rem; font-weight: 700; }
 .thermo { flex: 1; height: 10px; border-radius: 10px; background: rgba(255,244,224,.12); overflow: hidden; }
 .thermo i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--mostaza), #ff7a1a, var(--brasa)); border-radius: 10px; }
@@ -384,12 +371,7 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw
 @keyframes viewIn { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes slowzoom { to { transform: scale(1); } }
-@keyframes girar { to { transform: rotateX(360deg); } }
-@keyframes flicker {
-  0% { transform: scale(1, 1) skewX(0); opacity: .9; }
-  50% { transform: scale(.9, 1.15) skewX(4deg); opacity: 1; }
-  100% { transform: scale(1.08, .88) skewX(-4deg); opacity: .8; }
-}
+@keyframes tostar { from { transform: scale(1); filter: brightness(.95); } to { transform: scale(1.04); filter: brightness(1.08) saturate(1.1); } }
 @keyframes steam {
   0% { opacity: 0; transform: translateY(20px) scaleX(1); }
   30% { opacity: .7; }
@@ -468,8 +450,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.4vw
   .item__img { width: 60px; height: 60px; }
   .item__price { font-size: 1.45rem; }
   .sello { right: .6rem; bottom: -1.2rem; width: 110px; height: 110px; }
-  .horno__window { height: 280px; }
-  .spit--big { width: 190px; height: 90px; }
+  .horno__boca { height: 260px; }
+  .grill { height: 80px; }
   .timeline { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
   .g--5 { grid-column: span 2; }

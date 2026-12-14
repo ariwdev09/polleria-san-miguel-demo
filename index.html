@@ -14,36 +14,14 @@
 </head>
 <body>
 
-  <!-- ============ CARGA: pollo girando en la brasa ============ -->
+  <!-- ============ CARGA: pollo real sobre la brasa ============ -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="spit">
-      <div class="spit__rod"></div>
-      <div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div>
+    <div class="loader__scene">
+      <img src="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?w=900&q=80&auto=format&fit=crop" alt="" />
+      <video class="fire-video" src="https://assets.mixkit.co/videos/52284/52284-360.mp4" muted autoplay loop playsinline></video>
     </div>
-    <div class="flames flames--small"><span></span><span></span><span></span><span></span><span></span></div>
     <p class="loader__text">Dorando tu pollo…</p>
   </div>
-
-  <!-- Dibujo del pollo (se reutiliza) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <radialGradient id="piel" cx="40%" cy="35%" r="75%">
-        <stop offset="0" stop-color="#ffcf6b" /><stop offset=".45" stop-color="#e0862c" /><stop offset="1" stop-color="#8a3a12" />
-      </radialGradient>
-      <radialGradient id="piel2" cx="40%" cy="35%" r="80%">
-        <stop offset="0" stop-color="#f7b552" /><stop offset="1" stop-color="#7a3010" />
-      </radialGradient>
-      <g id="pollo">
-        <ellipse cx="96" cy="62" rx="66" ry="40" fill="url(#piel)" />
-        <path d="M150 52c18-10 34-6 38 4s-6 20-22 18c-8-1-14-6-18-10z" fill="url(#piel2)" />
-        <path d="M148 74c16 2 30 12 28 22s-16 12-28 4c-6-4-8-12-6-18z" fill="url(#piel2)" />
-        <circle cx="189" cy="55" r="5" fill="#fff3dc" /><circle cx="176" cy="99" r="5" fill="#fff3dc" />
-        <path d="M44 48c-14-4-26 2-28 12s8 16 20 14z" fill="url(#piel2)" />
-        <path d="M60 40c20-14 56-18 80-6" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55" />
-        <path d="M70 84c10 4 30 6 44 2M84 70c8 2 18 2 26 0" stroke="#6b2a0c" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".45" />
-      </g>
-    </defs>
-  </svg>
 
   <!-- ============ CABECERA (única navegación) ============ -->
   <header class="topbar">
@@ -89,7 +67,7 @@
             <p class="promo-card__price"><small>S/</small>65<span>.00</span></p>
           </aside>
         </div>
-        <div class="flames flames--row" aria-hidden="true"></div>
+        <video class="hero__fire" data-src-hd="https://assets.mixkit.co/videos/52284/52284-720.mp4" src="https://assets.mixkit.co/videos/52284/52284-360.mp4" muted autoplay loop playsinline aria-hidden="true"></video>
       </div>
 
       <!-- Cinta -->
@@ -108,7 +86,7 @@
         </div>
       </div>
 
-      <div class="grill" aria-hidden="true"></div>
+      <div class="grill" aria-hidden="true"><video src="https://assets.mixkit.co/videos/2777/2777-360.mp4" muted loop playsinline preload="none"></video></div>
 
       <!-- Promos por día -->
       <div class="block block--paper">
@@ -220,7 +198,7 @@
         </div>
       </div>
 
-      <!-- Proceso con horno animado -->
+      <!-- Proceso con horno a leña (video real) -->
       <div class="wrap proceso">
         <header class="section-head reveal">
           <p class="kicker">Del macerado a tu mesa</p>
@@ -228,11 +206,9 @@
         </header>
         <div class="proceso__grid">
           <div class="horno reveal" aria-hidden="true">
-            <div class="horno__window">
+            <div class="horno__boca">
+              <video src="https://assets.mixkit.co/videos/22834/22834-360.mp4" muted loop playsinline preload="none"></video>
               <div class="horno__glow"></div>
-              <div class="spit spit--big"><div class="spit__rod"></div><div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div></div>
-              <div class="spit spit--big spit--2"><div class="spit__rod"></div><div class="spit__chicken"><svg viewBox="0 0 200 120"><use href="#pollo" /></svg></div></div>
-              <div class="flames flames--oven"></div>
             </div>
             <div class="horno__temp"><span>Temperatura</span><div class="thermo"><i></i></div><b>220 °C</b></div>
           </div>

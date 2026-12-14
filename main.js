@@ -7,7 +7,7 @@ const soles = (n) => `<small>S/</small>${n.toFixed(2)}`;
 const F = {
   pollo: "1630564510761-a560db92a09b", pollo2: "1606728035253-49e8a23146de", pollo3: "1712579733874-c3a79f0f9d12",
   pollo4: "1598103442097-8b74394b95c6", pollo5: "1615557960916-5f4791effe9d", pollo6: "1501200291289-c5a76c232e5f",
-  horno: "1772957041453-e0eb938535a8", hornoOsc: "1759568558640-3c9239a6153e",
+  horno: "1759568558640-3c9239a6153e", hornoOsc: "1759568558640-3c9239a6153e",
   parrilla: "1555939594-58d7cb561ad1", brochetas: "1705359573325-f2006d5e459f", fuegoParrilla: "1588182657969-777d766e31ab",
   carneParrilla: "1621790404813-df280c2de418", parrilla2: "1632158929962-a929c9e87570",
   broaster: "1569058242253-92a9c755a0ec", broaster2: "1562967916-eb82221dfb92", broaster3: "1586793783658-261cddf883ef",
@@ -338,30 +338,27 @@ for (let i = 0; i < 34; i++) {
   e.style.setProperty("--dx", Math.random() * 120 - 60 + "px");
   embers.appendChild(e);
 }
-const fila = $(".flames--row");
-for (let i = 0; i < 34; i++) {
-  const s = document.createElement("span");
-  const w = 30 + Math.random() * 50;
-  s.style.left = (i / 34) * 100 + Math.random() * 3 + "%";
-  s.style.width = w + "px"; s.style.marginLeft = -w / 2 + "px";
-  s.style.height = 25 + Math.random() * 75 + "px";
-  s.style.animationDuration = 0.6 + Math.random() * 0.8 + "s";
-  s.style.animationDelay = -Math.random() + "s";
-  fila.appendChild(s);
-}
-const horno = $(".flames--oven");
-for (let i = 0; i < 14; i++) {
-  const s = document.createElement("span");
-  s.style.left = (i / 14) * 100 + "%";
-  s.style.height = 30 + Math.random() * 40 + "px";
-  s.style.animationDuration = 0.5 + Math.random() * 0.7 + "s";
-  s.style.animationDelay = -Math.random() + "s";
-  horno.appendChild(s);
-}
+// Fuego real de la portada en mejor calidad para pantallas grandes
+const heroFire = $(".hero__fire");
+if (innerWidth > 900 && heroFire) heroFire.src = heroFire.dataset.srcHd;
 
-// Pantalla de carga
-addEventListener("load", () => setTimeout(() => $("#loader").classList.add("is-done"), 700));
-setTimeout(() => $("#loader").classList.add("is-done"), 3500);
+// Videos de fuego: solo se reproducen los de la sección visible
+function videosDe(vista) {
+  document.querySelectorAll("main video").forEach((v) => {
+    if (vista.contains(v)) { v.play().catch(() => {}); } else { v.pause(); }
+  });
+}
+addEventListener("hashchange", () => videosDe(views.find((v) => v.classList.contains("is-active"))));
+videosDe(views.find((v) => v.classList.contains("is-active")));
+
+// Pantalla de carga (mínimo 1.8 s para que se vea el pollo en la brasa)
+const t0 = performance.now();
+const cerrarLoader = () => {
+  $("#loader").classList.add("is-done");
+  setTimeout(() => $("#loader video")?.pause(), 600);
+};
+addEventListener("load", () => setTimeout(cerrarLoader, Math.max(0, 1800 - (performance.now() - t0))));
+setTimeout(cerrarLoader, 4500);
 
 $("#year").textContent = new Date().getFullYear();
 $(".libro").addEventListener("click", (e) => { e.preventDefault(); alert("Libro de Reclamaciones virtual: disponible en la versión final."); });
