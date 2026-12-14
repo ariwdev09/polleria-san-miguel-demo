@@ -27,7 +27,7 @@ const F = {
    CARTA
 ------------------------------------------------------------------ */
 const carta = [
-  { id: "pollos", cat: "Pollos a la brasa", foto: F.horno, lema: "Dorados a la leña, todos los días", icon: "🍗", items: [
+  { id: "pollos", cat: "Pollos a la brasa", foto: F.horno, lema: "Dorados a la leña, todos los días", icon: "pollo", items: [
     { n: "1/8 de pollo", d: "Con papas fritas y ensalada.", p: 10, f: F.pollo2 },
     { n: "1/4 de pollo (pecho)", d: "Con papas fritas, ensalada y cremas.", p: 18, f: F.pollo4 },
     { n: "1/4 de pollo (pierna)", d: "Con papas fritas, ensalada y cremas.", p: 17, f: F.pollo6 },
@@ -37,7 +37,7 @@ const carta = [
     { n: "2 pollos", d: "Con papas y ensalada familiar doble.", p: 115, f: F.horno },
     { n: "Pollo entero solo", d: "Sin acompañamientos, para llevar a casa.", p: 48, f: F.pollo2 },
   ]},
-  { id: "combos", cat: "Combos", foto: F.pollo5, lema: "Para compartir y ahorrar", icon: "🎉", items: [
+  { id: "combos", cat: "Combos", foto: F.pollo5, lema: "Para compartir y ahorrar", icon: "combo", items: [
     { n: "Combo Personal", d: "1/4 de pollo + papas + ensalada + gaseosa 500 ml.", p: 20, f: F.pollo4 },
     { n: "Combo Dúo", d: "1/2 pollo + papas + ensalada + 2 vasos de chicha morada.", p: 38, f: F.pollo3 },
     { n: "Combo Familiar", d: "1 pollo + papas familiares + ensalada + gaseosa 1.5 L.", p: 65, f: F.pollo5, t: "Promo", hot: true },
@@ -45,7 +45,7 @@ const carta = [
     { n: "Combo Broaster", d: "2 presas broaster + papas + ensalada + gaseosa 500 ml.", p: 24, f: F.broaster },
     { n: "Mega Combo Fiesta", d: "2 pollos + papas familiares + ensalada + gaseosa 3 L.", p: 125, f: F.horno },
   ]},
-  { id: "parrillas", cat: "Parrillas", foto: F.fuegoParrilla, lema: "Al carbón, recién salidas", icon: "🔥", items: [
+  { id: "parrillas", cat: "Parrillas", foto: F.fuegoParrilla, lema: "Al carbón, recién salidas", icon: "parrilla", items: [
     { n: "Parrilla personal", d: "Pollo, chorizo, anticucho, papas doradas y ensalada.", p: 28, f: F.parrilla },
     { n: "Parrilla para dos", d: "Pollo, chuleta, 2 chorizos, 2 anticuchos, papas y choclo.", p: 55, f: F.parrilla2, t: "De la casa" },
     { n: "Parrilla familiar", d: "Para 4: pollo, chuleta, chorizos, anticuchos, mollejitas, papas y choclo.", p: 99, f: F.carneParrilla },
@@ -54,7 +54,7 @@ const carta = [
     { n: "Mollejitas a la parrilla", d: "Con papas fritas y ensalada.", p: 16, f: F.brochetas },
     { n: "Chorizo parrillero", d: "2 chorizos con papas y ensalada.", p: 15, f: F.parrilla2 },
   ]},
-  { id: "broaster", cat: "Broaster y alitas", foto: F.broaster, lema: "Crocante por fuera, jugoso por dentro", icon: "🍗", items: [
+  { id: "broaster", cat: "Broaster y alitas", foto: F.broaster, lema: "Crocante por fuera, jugoso por dentro", icon: "pierna", items: [
     { n: "Pollo broaster (pierna)", d: "Con papas fritas y ensalada.", p: 15, f: F.broaster2 },
     { n: "Pollo broaster (pecho)", d: "Con papas fritas y ensalada.", p: 16, f: F.broaster },
     { n: "Broaster familiar", d: "8 presas con papas familiares y ensalada.", p: 62, f: F.broaster3 },
@@ -63,7 +63,7 @@ const carta = [
     { n: "Alitas picantes", d: "8 alitas al ají de la casa, con papas.", p: 24, f: F.alitas2 },
     { n: "Alitas acevichadas", d: "8 alitas con crema acevichada y papas.", p: 25, f: F.alitas2 },
   ]},
-  { id: "platos", cat: "Platos y antojos", foto: F.chaufa, lema: "Para todos los gustos", icon: "🍛", items: [
+  { id: "platos", cat: "Platos y antojos", foto: F.chaufa, lema: "Para todos los gustos", icon: "plato", items: [
     { n: "Mostrito", d: "1/4 de pollo a la brasa con arroz chaufa y papas.", p: 20, f: F.pollo4, t: "Clásico" },
     { n: "Arroz chaufa de pollo", d: "Al wok, con trozos de pollo a la brasa.", p: 18, f: F.chaufa },
     { n: "Chaufa especial", d: "Con pollo, chorizo, huevo y cebolla china.", p: 22, f: F.chaufa2 },
@@ -72,12 +72,12 @@ const carta = [
     { n: "Salchipapa especial", d: "Con huevo frito, chorizo y queso.", p: 18, f: F.salchi2 },
     { n: "Salchipollo", d: "Trozos de pollo broaster, hot dog y papas.", p: 18, f: F.broaster3 },
   ]},
-  { id: "ninos", cat: "Menú infantil", foto: F.papas2, lema: "Para los engreídos de la casa", icon: "🧒", items: [
+  { id: "ninos", cat: "Menú infantil", foto: F.papas2, lema: "Para los engreídos de la casa", icon: "pollito", items: [
     { n: "Pollito feliz", d: "1/8 de pollo + papas + jugo + gelatina.", p: 15, f: F.pollo2 },
     { n: "Nuggets", d: "6 nuggets de pollo + papas + jugo.", p: 14, f: F.broaster2 },
     { n: "Mini salchipapa", d: "Con jugo y gelatina.", p: 12, f: F.salchi },
   ]},
-  { id: "guarniciones", cat: "Guarniciones", foto: F.papas, lema: "Para acompañar", icon: "🥔", items: [
+  { id: "guarniciones", cat: "Guarniciones", foto: F.papas, lema: "Para acompañar", icon: "papas", items: [
     { n: "Papas fritas personales", d: "Recién fritas.", p: 8, f: F.papas },
     { n: "Papas fritas familiares", d: "Para compartir.", p: 16, f: F.papas3 },
     { n: "Ensalada personal", d: "Lechuga, tomate, pepino y zanahoria.", p: 6, f: F.ensalada },
@@ -86,7 +86,7 @@ const carta = [
     { n: "Choclo a la parrilla", d: "Con mantequilla.", p: 5, f: F.choclo },
     { n: "Papas doradas", d: "Papa nativa a la parrilla.", p: 7, f: F.papas2 },
   ]},
-  { id: "bebidas", cat: "Bebidas", foto: F.limonada, lema: "Bien heladas", icon: "🥤", items: [
+  { id: "bebidas", cat: "Bebidas", foto: F.limonada, lema: "Bien heladas", icon: "vaso", items: [
     { n: "Chicha morada (jarra 1 L)", d: "Hecha en casa. Vaso: S/ 4.", p: 10, f: F.jarra, t: "Casera" },
     { n: "Limonada (jarra 1 L)", d: "Recién exprimida. Vaso: S/ 4.", p: 10, f: F.limonada },
     { n: "Maracuyá (jarra 1 L)", d: "Refresco natural. Vaso: S/ 4.", p: 10, f: F.limon2 },
@@ -96,12 +96,12 @@ const carta = [
     { n: "Agua mineral", d: "625 ml, con o sin gas.", p: 3, f: F.limon2 },
     { n: "Cerveza 620 ml", d: "Pilsen o Cusqueña.", p: 10, f: F.gaseosa },
   ]},
-  { id: "calientes", cat: "Bebidas calientes", foto: F.te, lema: "Para el frío de La Oroya", icon: "☕", items: [
+  { id: "calientes", cat: "Bebidas calientes", foto: F.te, lema: "Para el frío de La Oroya", icon: "taza", items: [
     { n: "Infusiones", d: "Anís, manzanilla, muña o té.", p: 3, f: F.te },
     { n: "Café pasado", d: "Taza grande.", p: 4, f: F.te2 },
     { n: "Emoliente", d: "Calientito, con linaza y limón.", p: 3, f: F.te },
   ]},
-  { id: "postres", cat: "Postres", foto: F.postre, lema: "El final dulce", icon: "🍮", items: [
+  { id: "postres", cat: "Postres", foto: F.postre, lema: "El final dulce", icon: "postre", items: [
     { n: "Combinado", d: "Arroz con leche y mazamorra morada.", p: 6, f: F.postre, t: "Tradicional" },
     { n: "Mazamorra morada", d: "Con canela.", p: 4, f: F.postre3 },
     { n: "Arroz con leche", d: "Cremoso, con canela.", p: 4, f: F.postre },
@@ -116,7 +116,7 @@ $("#cartaBody").innerHTML = carta.map((c) => `
   <section class="cat" id="cat-${c.id}">
     <div class="cat__banner reveal" style="background-image:url('${IMG(c.foto, 1400)}')">
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="cat__title"><span class="cat__icon">${c.icon}</span><div><h3>${c.cat}</h3><p>${c.lema}</p></div></div>
+      <div class="cat__title"><span class="cat__icon"><svg><use href="#i-${c.icon}"/></svg></span><div><h3>${c.cat}</h3><p>${c.lema}</p></div></div>
       <span class="cat__count">${c.items.length} opciones</span>
     </div>
     <ul class="cat__items">
@@ -152,7 +152,7 @@ document.querySelectorAll(".cat").forEach((s) => catSpy.observe(s));
    INICIO
 ------------------------------------------------------------------ */
 const palabras = ["Pollo a la brasa", "Parrillas", "Broaster", "Chicha morada", "Anticuchos", "Papas recién fritas", "Cremas de la casa", "Alitas", "Mostrito"];
-$("#ticker").innerHTML = [...palabras, ...palabras].map((p) => `<span>${p}</span><b>🔥</b>`).join("");
+$("#ticker").innerHTML = [...palabras, ...palabras].map((p) => `<span>${p}</span><svg class="ticker__ico"><use href="#i-fuego"/></svg>`).join("");
 
 const top4 = [
   { n: "1 pollo entero", p: 60, f: F.pollo, r: "#1" },
@@ -190,13 +190,13 @@ $("#igGrid").innerHTML = [F.pollo, F.parrilla, F.papas, F.alitas, F.jarra, F.pol
    NOSOTROS
 ------------------------------------------------------------------ */
 const pasos = [
-  { i: "🧂", t: "Macerado de 12 horas", x: "Cada pollo descansa toda la noche en nuestra mezcla de especias, cerveza negra y ají panca." },
-  { i: "🪵", t: "Leña seleccionada", x: "Encendemos el horno con leña seca para lograr ese aroma ahumado que nos distingue." },
-  { i: "🔥", t: "Dorado lento", x: "El pollo gira en la brasa cerca de 90 minutos hasta quedar crocante y jugoso." },
-  { i: "🍽️", t: "Directo a tu mesa", x: "Lo servimos al momento con papas recién fritas, ensalada y cremas de la casa." },
+  { i: "sal", t: "Macerado de 12 horas", x: "Cada pollo descansa toda la noche en nuestra mezcla de especias, cerveza negra y ají panca." },
+  { i: "lena", t: "Leña seleccionada", x: "Encendemos el horno con leña seca para lograr ese aroma ahumado que nos distingue." },
+  { i: "reloj", t: "Dorado lento", x: "El pollo gira en la brasa cerca de 90 minutos hasta quedar crocante y jugoso." },
+  { i: "mesa", t: "Directo a tu mesa", x: "Lo servimos al momento con papas recién fritas, ensalada y cremas de la casa." },
 ];
 $("#pasos").innerHTML = pasos.map((p, i) => `
-  <li class="paso reveal"><span class="paso__n">${i + 1}</span><span class="paso__i">${p.i}</span><div><strong>${p.t}</strong><p>${p.x}</p></div></li>`).join("");
+  <li class="paso reveal"><span class="paso__n">${i + 1}</span><svg class="paso__i"><use href="#i-${p.i}"/></svg><div><strong>${p.t}</strong><p>${p.x}</p></div></li>`).join("");
 
 const linea = [
   { a: "Los inicios", t: "Un horno y una receta", x: "Abrimos en Marcavalle con un solo horno a leña y unas pocas mesas." },
@@ -227,9 +227,9 @@ const opiniones = [
 const dist = [[5, 72], [4, 19], [3, 6], [2, 2], [1, 1]];
 $("#ratingBars").innerHTML = dist.map(([s, p]) =>
   `<li><span>${s} ★</span><span class="bar"><i data-w="${p}%"></i></span><span>${p}%</span></li>`).join("");
-const destacan = [["😋", "Sabor", 96], ["🍽️", "Porciones", 92], ["🤝", "Atención", 89], ["💰", "Precio", 88]];
+const destacan = [["pierna", "el sabor", 96], ["plato", "las porciones", 92], ["campana", "la atención", 89], ["moneda", "el precio", 88]];
 $("#highlights").innerHTML = destacan.map(([i, t, p]) => `
-  <div class="hl reveal"><span class="hl__i">${i}</span><strong>${p}%</strong><span>destacan el ${t.toLowerCase()}</span></div>`).join("");
+  <div class="hl reveal"><svg class="hl__i"><use href="#i-${i}"/></svg><strong>${p}%</strong><span>destacan ${t}</span></div>`).join("");
 $("#reviews").innerHTML = opiniones.map((o) => `
   <article class="review reveal">
     <div class="review__head">
@@ -248,14 +248,6 @@ const horario = [["Lunes a jueves", "12:00 m. – 10:00 p. m."], ["Viernes y sá
 document.querySelectorAll("[data-horario]").forEach((ul) => {
   ul.innerHTML = horario.map(([d, h]) => `<li><span>${d}</span><b>${h}</b></li>`).join("");
 });
-const servicios = [
-  ["🪑", "Salón familiar", "Mesas amplias para venir con toda la familia."],
-  ["🛍️", "Para llevar", "Pide en caja y llévalo calientito a casa."],
-  ["🎂", "Eventos", "Pedidos grandes para cumpleaños y polladas."],
-  ["💳", "Pagos", "Efectivo, Yape, Plin y tarjetas."],
-];
-$("#servicios").innerHTML = servicios.map(([i, t, x]) => `
-  <div class="serv reveal"><span class="serv__i">${i}</span><strong>${t}</strong><p>${x}</p></div>`).join("");
 const faq = [
   ["¿Tienen delivery?", "Por ahora atendemos solo en nuestros locales y para llevar."],
   ["¿Puedo pagar con Yape o Plin?", "Sí, aceptamos efectivo, Yape, Plin y tarjetas de débito y crédito."],
@@ -350,15 +342,6 @@ function videosDe(vista) {
 }
 addEventListener("hashchange", () => videosDe(views.find((v) => v.classList.contains("is-active"))));
 videosDe(views.find((v) => v.classList.contains("is-active")));
-
-// Pantalla de carga (mínimo 1.8 s para que se vea el pollo en la brasa)
-const t0 = performance.now();
-const cerrarLoader = () => {
-  $("#loader").classList.add("is-done");
-  setTimeout(() => $("#loader video")?.pause(), 600);
-};
-addEventListener("load", () => setTimeout(cerrarLoader, Math.max(0, 1800 - (performance.now() - t0))));
-setTimeout(cerrarLoader, 4500);
 
 $("#year").textContent = new Date().getFullYear();
 $(".libro").addEventListener("click", (e) => { e.preventDefault(); alert("Libro de Reclamaciones virtual: disponible en la versión final."); });
