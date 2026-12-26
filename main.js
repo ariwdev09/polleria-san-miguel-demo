@@ -1,5 +1,5 @@
 // ===== Pollería San Miguel · demo =====
-// Todos los datos (carta, promos, opiniones...) son de EJEMPLO y se editan aquí.
+// Todos los datos (carta, promos, historia...) son de EJEMPLO y se editan aquí.
 const IMG = (id, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
 const $ = (s) => document.querySelector(s);
 const soles = (n) => `<small>S/</small>${n.toFixed(2)}`;
@@ -112,6 +112,7 @@ const carta = [
 ];
 
 $("#chips").innerHTML = carta.map((c) => `<button type="button" class="chip" data-target="cat-${c.id}">${c.cat}</button>`).join("");
+let nPlato = 0;
 $("#cartaBody").innerHTML = carta.map((c) => `
   <section class="cat" id="cat-${c.id}">
     <div class="cat__banner reveal" style="background-image:url('${IMG(c.foto, 1400)}')">
@@ -121,13 +122,13 @@ $("#cartaBody").innerHTML = carta.map((c) => `
     </div>
     <ul class="cat__items">
       ${c.items.map((it) => `
-        <li class="item reveal">
+        <li class="item reveal" data-i="${nPlato++}">
           <img class="item__img" src="${IMG(it.f, 200)}" alt="" />
           <div class="item__info">
             <p class="item__name">${it.n}${it.t ? ` <span class="item__tag${it.hot ? " item__tag--hot" : ""}">${it.t}</span>` : ""}</p>
             <p class="item__desc">${it.d}</p>
           </div>
-          <span class="item__price">${soles(it.p)}</span>
+          <div class="item__fin"><span class="item__price">${soles(it.p)}</span><span class="item__add"></span></div>
         </li>`).join("")}
     </ul>
   </section>`).join("");
@@ -211,35 +212,46 @@ $("#gallery").innerHTML = [F.pollo3, F.mesa, F.pollo, F.cocinero, F.local, F.par
   .map((id, i) => `<figure class="g reveal g--${i}"><img src="${IMG(id, 800)}" alt="" loading="lazy" /></figure>`).join("");
 
 /* ------------------------------------------------------------------
-   OPINIONES (de ejemplo)
+   PEDIDO PARA RECOGER (en la muestra todo queda en este navegador)
 ------------------------------------------------------------------ */
-const opiniones = [
-  { n: "Rosa Q.", f: "hace 1 semana", s: 5, src: "Google", c: "#c8102e", t: "El mejor pollo a la brasa de La Oroya. Las papas bien crocantes y el ají de la casa es otra cosa. Siempre venimos en familia los domingos." },
-  { n: "Jhon M.", f: "hace 2 semanas", s: 5, src: "Facebook", c: "#2b1d18", t: "Pedí el combo familiar y alcanzó para todos. Pollo jugoso y bien dorado, se nota que es a la leña." },
-  { n: "Milagros C.", f: "hace 3 semanas", s: 4, src: "Google", c: "#e2861f", t: "Muy rico y la atención rápida. A la hora punta se llena, mejor llegar temprano." },
-  { n: "Carlos R.", f: "hace 1 mes", s: 5, src: "Google", c: "#5b7d3a", t: "La parrilla para dos está muy bien servida. Los anticuchos, buenazos. Recomendado." },
-  { n: "Lucía P.", f: "hace 1 mes", s: 5, src: "Facebook", c: "#7a3b8f", t: "Más de 10 años viniendo y el sabor sigue igual. La chicha morada es casera de verdad." },
-  { n: "Edwin T.", f: "hace 2 meses", s: 4, src: "Google", c: "#1f6f8b", t: "Buen precio por la cantidad. El mostrito es mi favorito para el almuerzo." },
-  { n: "Karina V.", f: "hace 2 meses", s: 5, src: "Google", c: "#b5651d", t: "Celebramos el cumpleaños de mi papá aquí, nos atendieron súper bien y el pollo llegó calientito." },
-  { n: "Luis A.", f: "hace 3 meses", s: 5, src: "Facebook", c: "#3d5a80", t: "Las alitas BBQ son adictivas. Y el emoliente caliente cae perfecto con el frío." },
-  { n: "Sofía H.", f: "hace 3 meses", s: 4, src: "Google", c: "#9c2c4f", t: "Ambiente familiar y limpio. A mis hijos les encanta el pollito feliz." },
-];
-const dist = [[5, 72], [4, 19], [3, 6], [2, 2], [1, 1]];
-$("#ratingBars").innerHTML = dist.map(([s, p]) =>
-  `<li><span>${s} ★</span><span class="bar"><i data-w="${p}%"></i></span><span>${p}%</span></li>`).join("");
-const destacan = [["pierna", "el sabor", 96], ["plato", "las porciones", 92], ["campana", "la atención", 89], ["moneda", "el precio", 88]];
-$("#highlights").innerHTML = destacan.map(([i, t, p]) => `
-  <div class="hl reveal"><svg class="hl__i"><use href="#i-${i}"/></svg><strong>${p}%</strong><span>destacan ${t}</span></div>`).join("");
-$("#reviews").innerHTML = opiniones.map((o) => `
-  <article class="review reveal">
-    <div class="review__head">
-      <span class="avatar" style="background:${o.c}">${o.n[0]}</span>
-      <div><p class="review__name">${o.n}</p><p class="review__meta">${o.f}</p></div>
-      <span class="review__src">${o.src}</span>
-    </div>
-    <span class="stars">${"★".repeat(o.s)}${"☆".repeat(5 - o.s)}</span>
-    <p>“${o.t}”</p>
-  </article>`).join("");
+const leer = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento: sigue en memoria */ } };
+const platos = carta.flatMap((c) => c.items);
+let pedido = leer("sm-pedido", {}), agotados = leer("sm-agotados", []);
+const seguro = (t) => t.replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]));
+const lineas = () => platos.filter((p) => pedido[p.n] && !agotados.includes(p.n)).map((p) => ({ ...p, c: pedido[p.n] }));
+const total = () => lineas().reduce((s, l) => s + l.c * l.p, 0);
+function mensaje() {
+  const n = $("#pNombre").value.trim(), h = $("#pHora").value;
+  return `Hola, quiero este pedido para recoger:\n${lineas().map((l) => `${l.c} x ${l.n}: S/ ${(l.c * l.p).toFixed(2)}`).join("\n")}\nTotal: S/ ${total().toFixed(2)}${n ? `\nA nombre de: ${n}` : ""}${h ? `\nPaso a las ${h}` : ""}`;
+}
+function pintarPedido() {
+  const l = lineas(), n = l.reduce((s, x) => s + x.c, 0), foco = document.activeElement?.dataset;
+  const antes = foco?.mas ? `[data-mas="${CSS.escape(foco.mas)}"]` : foco?.menos ? `[data-menos="${CSS.escape(foco.menos)}"]` : null, zona = document.activeElement?.closest("#pedidoLista") ? "#pedidoLista " : "#cartaBody ";
+  document.querySelectorAll("#cartaBody .item").forEach((li) => {
+    const p = platos[+li.dataset.i], fuera = agotados.includes(p.n);
+    li.classList.toggle("is-out", fuera);
+    li.querySelector(".item__add").innerHTML = fuera ? "<span>Se acabó</span>" : `${pedido[p.n] ? `<button type="button" data-menos="${p.n}" aria-label="Quitar ${p.n}">−</button><b>${pedido[p.n]}</b>` : ""}<button type="button" data-mas="${p.n}" aria-label="Agregar ${p.n}">+</button>`;
+  });
+  $("#pedidoLista").innerHTML = l.map((x) => `<li><span>${x.n}</span><span class="item__add"><button type="button" data-menos="${x.n}" aria-label="Quitar ${x.n}">−</button><b>${x.c}</b><button type="button" data-mas="${x.n}" aria-label="Agregar ${x.n}">+</button></span><strong>S/ ${(x.c * x.p).toFixed(2)}</strong></li>`).join("") + (n ? `<li class="pedido__total"><span>Total</span><strong>S/ ${total().toFixed(2)}</strong></li>` : '<li class="pedido__vacio">Aún no eliges nada. En la carta, toca + junto a cada plato.</li>');
+  $("#pedidoForm").hidden = !n;
+  $("#llegaMsj").innerHTML = n ? seguro(mensaje()) : "Elige algo de la carta y aquí verás el mensaje.";
+  $("#llega").classList.remove("is-ok"); $("#llegaNota").textContent = "En esta muestra no se envía nada.";
+  const barra = $("#pedidoBarra"); barra.hidden = !n || (location.hash === "#pedido"); barra.textContent = `Ver pedido (${n}): S/ ${total().toFixed(2)}`;
+  if (antes) (document.querySelector(zona + antes) || document.querySelector(zona + `[data-mas="${CSS.escape(foco.mas || foco.menos || "")}"]`))?.focus({ preventScroll: true });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mas],[data-menos]"); if (!b) return;
+  const n = b.dataset.mas || b.dataset.menos; pedido[n] = Math.min(20, Math.max(0, (pedido[n] || 0) + (b.dataset.mas ? 1 : -1)));
+  if (!pedido[n]) delete pedido[n]; guardar("sm-pedido", pedido); pintarPedido();
+});
+{ const h = []; for (let m = 12 * 60 + 30; m <= 21 * 60 + 30; m += 30) h.push(`${((m / 60 | 0) + 11) % 12 + 1}:${String(m % 60).padStart(2, "0")} p. m.`); $("#pHora").innerHTML = '<option value="">Elige una hora</option>' + h.map((x) => `<option>${x}</option>`).join(""); }
+["pNombre", "pHora"].forEach((id) => $("#" + id).addEventListener("input", () => { $("#llegaMsj").textContent = mensaje(); }));
+$("#pedidoForm").addEventListener("submit", (e) => { e.preventDefault(); $("#llegaMsj").textContent = mensaje(); $("#llega").classList.add("is-ok"); $("#llegaNota").textContent = "Listo. En la versión real, este mensaje se abre en el WhatsApp del local."; $("#llega").scrollIntoView({ block: "center", behavior: "smooth" }); });
+$("#duenoPlatos").innerHTML = carta.slice(0, 4).flatMap((c) => c.items).map((p) => `<button type="button" data-plato="${p.n}">${p.n}</button>`).join("");
+const pintarDueno = () => document.querySelectorAll("[data-plato]").forEach((b) => b.setAttribute("aria-pressed", agotados.includes(b.dataset.plato)));
+$("#duenoPlatos").addEventListener("click", (e) => { const n = e.target.dataset.plato; if (!n) return; agotados = agotados.includes(n) ? agotados.filter((x) => x !== n) : [...agotados, n]; guardar("sm-agotados", agotados); pintarDueno(); pintarPedido(); });
+pintarDueno(); addEventListener("hashchange", () => { $("#pedidoBarra").hidden = !lineas().length || location.hash === "#pedido"; });
 
 /* ------------------------------------------------------------------
    LOCALES
@@ -277,7 +289,6 @@ function mostrar() {
   nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", false);
   scrollTo(0, 0);
   vista.querySelectorAll(".reveal:not(.is-in)").forEach((el) => revealer.observe(el));
-  if (vista.id === "opiniones") document.querySelectorAll(".rating__bars i").forEach((b) => (b.style.width = b.dataset.w));
 }
 addEventListener("hashchange", mostrar);
 mostrar();
@@ -312,7 +323,7 @@ $("#qrPrint").addEventListener("click", () => print());
 /* ------------------------------------------------------------------
    Detalles
 ------------------------------------------------------------------ */
-const ABRE = 12, CIERRA = 22;
+const ABRE = 12, CIERRA = [5, 6].includes(new Date().getDay()) ? 23 : 22;
 function estado() {
   const h = new Date().getHours(), abierto = h >= ABRE && h < CIERRA;
   $("#status").classList.toggle("is-closed", !abierto);
@@ -344,4 +355,4 @@ addEventListener("hashchange", () => videosDe(views.find((v) => v.classList.cont
 videosDe(views.find((v) => v.classList.contains("is-active")));
 
 $("#year").textContent = new Date().getFullYear();
-$(".libro").addEventListener("click", (e) => { e.preventDefault(); alert("Libro de Reclamaciones virtual: disponible en la versión final."); });
+pintarPedido();

@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <meta property="og:title" content="Pollería San Miguel: muestra de página web" />
+  <meta property="og:description" content="Mira la carta, arma un pedido para recoger y ve cómo le llega al local." />
+  <meta property="og:image" content="https://ariwdev09.github.io/polleria-san-miguel-demo/img/compartir.jpg" />
   <title>Pollería San Miguel · Pollo a la brasa en Marcavalle, La Oroya</title>
   <meta name="description" content="Pollería San Miguel: el auténtico sabor del pollo a la brasa en Marcavalle, La Oroya. Más de 15 años dorando pollos a la leña." />
   <meta name="theme-color" content="#1a1210" />
@@ -11,9 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=20261226" />
 </head>
 <body>
+  <p class="aviso-arriba">Muestra de diseño con platos, precios e historia de ejemplo. No es la página oficial.</p>
 
   <!-- Íconos propios de pollería (trazo a mano, se usan con <use href="#i-...">) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -48,7 +52,7 @@
     <nav class="nav" id="nav">
       <a href="#carta" data-view="carta">Carta</a>
       <a href="#nosotros" data-view="nosotros">Nosotros</a>
-      <a href="#opiniones" data-view="opiniones">Opiniones</a>
+      <a href="#pedido" data-view="pedido">Pedido</a>
       <a href="#locales" data-view="locales">Locales</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -71,8 +75,8 @@
             <ul class="hero__facts">
               <li><strong>+15</strong> años de sabor</li>
               <li><strong>100%</strong> a la leña</li>
-              <li><strong>4.7 ★</strong> opiniones</li>
             </ul>
+            <a class="btn hero__btn" href="#carta">Ver la carta</a>
           </div>
           <aside class="promo-card" aria-label="Promoción de la semana">
             <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -250,38 +254,34 @@
     </section>
 
     <!-- =====================================================
-         OPINIONES
+         PEDIDO PARA RECOGER
     ====================================================== -->
-    <section class="view opiniones" id="opiniones">
+    <section class="view pedido" id="pedido">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">Lo que dicen</p>
-          <h2>Opiniones de nuestros clientes</h2>
+          <p class="kicker">Pide y pasa a recoger</p>
+          <h2>Tu pedido</h2>
         </header>
-        <div class="rating reveal">
-          <div class="rating__score">
-            <strong>4.7</strong>
-            <span class="stars" aria-label="4.7 de 5 estrellas">★★★★★</span>
-            <small>Promedio de 357 opiniones</small>
-          </div>
-          <ul class="rating__bars" id="ratingBars"></ul>
-        </div>
-
-        <h3 class="sub-title reveal">Lo que más destacan</h3>
-        <div class="highlights" id="highlights"></div>
-
-        <h3 class="sub-title reveal">Opiniones recientes</h3>
-        <div class="reviews" id="reviews"></div>
-
-        <div class="leave reveal">
-          <img src="img/logo.png" alt="" width="70" height="70" />
+        <div class="pedido__grid">
           <div>
-            <p class="leave__title">¿Ya nos visitaste?</p>
-            <p>Tu opinión nos ayuda a seguir mejorando cada día.</p>
+            <ul class="pedido__lista" id="pedidoLista"></ul>
+            <form id="pedidoForm">
+              <label for="pNombre">Tu nombre</label><input id="pNombre" maxlength="40" autocomplete="given-name" required />
+              <label for="pHora">¿A qué hora pasas?</label><select id="pHora" required></select>
+              <button class="btn">Enviar pedido</button>
+            </form>
           </div>
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Polleria+San+Miguel+Marcavalle+La+Oroya">Déjanos tu opinión</a>
+          <div class="llega" id="llega" aria-live="polite">
+            <h3>Así le llega al local</h3>
+            <p class="llega__msj" id="llegaMsj">Elige algo de la carta y aquí verás el mensaje.</p>
+            <p class="note" id="llegaNota">En esta muestra no se envía nada.</p>
+          </div>
         </div>
-        <p class="note">* Opiniones de ejemplo para la demostración. En la versión final se muestran las reseñas reales de Google y Facebook.</p>
+        <details class="dueno">
+          <summary>Para el dueño: marca lo que se acabó</summary>
+          <p>Toca un plato y la carta cambia al momento. En la versión real lo haces desde tu celular y lo ven todos tus clientes.</p>
+          <div class="dueno__platos" id="duenoPlatos"></div>
+        </details>
       </div>
     </section>
 
@@ -336,14 +336,10 @@
   <footer class="footer">
     <div class="wrap footer__row">
       <div class="footer__brand"><img src="img/logo.png" alt="" width="40" height="40" /><p>© <span id="year"></span> Pollería San Miguel · Marcavalle, La Oroya</p></div>
-      <a href="#" class="libro"><svg class="ico ico--sm"><use href="#i-libro"/></svg> Libro de Reclamaciones</a>
-    </div>
-  <p class="aviso-propuesta" style="margin:0;padding:14px 84px 14px;text-align:center;font-size:13px;line-height:1.5;color:#e9dcc6">Propuesta de diseño, no es el sitio oficial del negocio.</p></footer>
+      <p class="libro"><svg class="ico ico--sm"><use href="#i-libro"/></svg> Libro de Reclamaciones: se activa al entregar la página</p>
+    </div></footer>
 
-  <!-- WhatsApp: único botón de contacto -->
-  <a class="wa-float" href="https://wa.me/51999999999" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
-  </a>
+  <a class="pedido-barra" id="pedidoBarra" href="#pedido" hidden></a>
 
   <!-- Ventana de la Carta QR -->
   <dialog class="qr-modal" id="qrModal">
@@ -361,6 +357,6 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=20261226"></script>
 </body>
 </html>
